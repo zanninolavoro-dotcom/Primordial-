@@ -3,177 +3,347 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#080611">
-<title>PRIMORDIAL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#05040c">
+<title>PRIMORDIAL - The Awakening</title>
 
 <style>
 *{box-sizing:border-box}
 
 body{
  margin:0;
- min-height:100vh;
- background:
- radial-gradient(ellipse at 50% 45%,#34204f 0%,#130e25 42%,#05040b 100%);
- color:#f5eaff;
+ background:#05040c;
+ color:#eee8ff;
  font-family:Georgia,serif;
- display:flex;
- justify-content:center;
- align-items:center;
- text-align:center;
+ min-height:100vh;
  overflow:hidden;
 }
 
-.stars{
+#universe{
  position:fixed;
  inset:0;
+ background:
+ radial-gradient(ellipse at 50% 45%,#302044 0%,#110d20 42%,#030309 100%);
+ transition:background 3s;
+}
+
+.stars{
+ position:absolute;
+ inset:-100%;
  background-image:
- radial-gradient(2px 2px at 20% 30%,white,transparent),
- radial-gradient(1px 1px at 70% 20%,#c9a6ff,transparent),
- radial-gradient(2px 2px at 80% 75%,white,transparent),
- radial-gradient(1px 1px at 35% 85%,#ffdca0,transparent),
- radial-gradient(1px 1px at 55% 55%,white,transparent);
+ radial-gradient(2px 2px at 10% 20%,white,transparent),
+ radial-gradient(1px 1px at 30% 60%,#c6a9ff,transparent),
+ radial-gradient(2px 2px at 70% 30%,white,transparent),
+ radial-gradient(1px 1px at 80% 80%,#eacbff,transparent),
+ radial-gradient(2px 2px at 50% 50%,#fff0c8,transparent);
  background-size:190px 190px;
+ animation:drift 70s linear infinite;
  opacity:.7;
- animation:stars 35s linear infinite;
 }
 
-@keyframes stars{
- from{transform:translateY(0)}
- to{transform:translateY(-190px)}
+@keyframes drift{
+ to{transform:translate(100px,100px)}
 }
 
-.container{
+#scene{
  position:relative;
  z-index:2;
- width:100%;
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
  padding:25px;
 }
 
-.symbol{
- width:155px;
- height:155px;
- margin:0 auto 25px;
- border:1px solid #c8a4ff;
+.logo{
+ font-size:clamp(28px,8vw,46px);
+ letter-spacing:7px;
+ color:#e7c995;
+ text-shadow:0 0 25px #a77cdb;
+}
+
+.subtitle{
+ font-size:10px;
+ letter-spacing:4px;
+ color:#b6a2d4;
+ margin-top:10px;
+}
+
+#symbol{
+ width:145px;
+ height:145px;
+ margin:35px auto;
  border-radius:50%;
+ border:1px solid #c8a4ff;
  display:flex;
- align-items:center;
  justify-content:center;
- box-shadow:0 0 25px #9c58d9, inset 0 0 25px #9c58d9;
- font-size:75px;
+ align-items:center;
+ font-size:68px;
  color:#f4d69a;
- text-shadow:0 0 20px #e6baff;
+ box-shadow:0 0 35px #985cc4,inset 0 0 25px #754a9c;
  animation:pulse 4s infinite alternate;
 }
 
 @keyframes pulse{
- from{box-shadow:0 0 15px #8d55ba,inset 0 0 15px #8d55ba}
- to{box-shadow:0 0 40px #d2a4ff,inset 0 0 30px #d2a4ff}
+ to{
+  box-shadow:0 0 65px #d4adff,inset 0 0 40px #bd85e8;
+  transform:scale(1.04);
+ }
 }
 
-h1{
- font-size:clamp(35px,10vw,52px);
- letter-spacing:7px;
- margin:0;
- color:#f4d69a;
- text-shadow:0 0 18px #b58aff;
+#story{
+ max-width:540px;
+ min-height:130px;
+ font-size:19px;
+ line-height:1.8;
+ color:#e8dcf8;
+ text-shadow:0 0 12px #a27ac8;
+ white-space:pre-line;
+ opacity:0;
+ transition:opacity 1.5s;
 }
 
-.subtitle{
- margin-top:12px;
- font-size:12px;
- letter-spacing:4px;
- color:#cbb6e9;
-}
-
-.line{
- width:65%;
- height:1px;
- margin:28px auto;
- background:linear-gradient(90deg,transparent,#d9b8ff,transparent);
+#speaker{
+ min-height:25px;
+ margin:10px 0;
+ color:#d5b8ff;
+ font-size:13px;
+ letter-spacing:3px;
 }
 
 button{
- display:block;
- width:100%;
- max-width:290px;
- margin:15px auto;
- padding:17px;
+ background:linear-gradient(100deg,#24152f,#49305b,#24152f);
  border:1px solid #b995dc;
- border-radius:5px;
- background:linear-gradient(100deg,#241431,#49305b,#241431);
- color:#fff1d2;
+ color:#fff0d0;
+ padding:16px 35px;
+ min-width:190px;
+ border-radius:4px;
  font-family:Georgia,serif;
- font-size:15px;
+ font-size:13px;
  letter-spacing:3px;
+ margin-top:25px;
  cursor:pointer;
+ box-shadow:0 0 15px #70468b;
 }
 
-button:active{
- transform:scale(.97);
- background:#67417f;
-}
+button:active{transform:scale(.96)}
 
-button:disabled{
- opacity:.35;
-}
-
-.footer{
- margin-top:38px;
+#progress{
+ position:fixed;
+ bottom:12px;
+ left:0;
+ width:100%;
+ text-align:center;
+ color:#77668d;
  font-size:10px;
  letter-spacing:3px;
- color:#88749f;
+ z-index:3;
 }
 
-#message{
- margin-top:20px;
- color:#f1d9a5;
- font-size:14px;
- min-height:20px;
+.hidden{display:none!important}
+
+#character{
+ width:100%;
+ max-width:450px;
+ animation:appear 2s;
 }
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.card{
+ border:1px solid #72558e;
+ background:#130e20dd;
+ padding:22px;
+ margin:12px 0;
+ border-radius:8px;
+ box-shadow:0 0 20px #593c75;
+}
+
+.card h2{
+ color:#e9c995;
+ letter-spacing:3px;
+ font-size:20px;
+}
+
+.card p{
+ font-size:14px;
+ line-height:1.6;
+ color:#cdbde0;
+}
+
+#endTitle{
+ color:#e9c995;
+ letter-spacing:5px;
+ font-size:25px;
+}
+
 </style>
 </head>
 
 <body>
-<div class="stars"></div>
+<div id="universe">
+ <div class="stars"></div>
+</div>
 
-<main class="container">
+<main id="scene">
 
- <div class="symbol">☯</div>
+ <div id="intro">
+  <div class="logo">PRIMORDIAL</div>
+  <div class="subtitle">THE CHRONICLES OF EQUILIBRIUM</div>
 
- <h1>PRIMORDIAL</h1>
+  <div id="symbol">☯</div>
 
- <div class="subtitle">
- THE CHRONICLES OF EQUILIBRIUM
+  <div id="story">
+   Prima della luce...
+   prima dell'ombra...
+   prima ancora che il tempo avesse un nome...
+   qualcosa esisteva.
+  </div>
+
+  <div id="speaker"></div>
+
+  <button id="next" onclick="advance()">INIZIA</button>
  </div>
 
- <div class="line"></div>
+ <section id="character" class="hidden">
+  <div id="endTitle">IL RISVEGLIO</div>
 
- <button onclick="newGame()">
- NUOVA PARTITA
- </button>
+  <div class="card">
+   <h2>ZAN</h2>
+   <p>L'Equilibrio Primordiale</p>
+   <p>Origine: SCONOSCIUTA</p>
+   <p>Essenza: LUCE E OMBRA</p>
+   <p>Potere: SIGILLATO</p>
+  </div>
 
- <button id="continueButton" onclick="continueGame()" disabled>
- CONTINUA
- </button>
+  <div class="card">
+   <h2>AETHER</h2>
+   <p>Una figura umanoide si manifesta.
+   Il suo corpo è formato da particelle azzurro-argento.
+   Non ha volto, eppure sembra osservarti.</p>
+   <p><i>«Non so chi tu sia... ma sento che ti stavo aspettando.»</i></p>
+  </div>
 
- <div id="message"></div>
+  <div class="card">
+   <h2>IL GOLEM</h2>
+   <p>La terra vibra.
+   Una creatura di pietra emerge dall'oscurità.
+   Il suo antico nucleo si illumina.</p>
+   <p><i>«Ti riconosco... anche se non ricordo da dove.»</i></p>
+  </div>
 
- <div class="footer">
- LIGHT · SHADOW · EQUILIBRIUM
- </div>
+  <p style="color:#d8b8ff">
+   Tre esseri. Un legame ancora da comprendere.
+  </p>
+
+  <button onclick="enterWorld()">ENTRA NELL'IGNOTO</button>
+ </section>
 
 </main>
 
+<div id="progress">UNIVERSO 001 · RISVEGLIO</div>
+
 <script>
-function newGame(){
- document.getElementById("message").textContent=
- "Il viaggio di ZAN sta per iniziare...";
+const scenes=[
+ {
+  text:"Prima della luce...\nprima dell'ombra...\nprima ancora che il tempo avesse un nome...\nqualcosa esisteva.",
+  speaker:""
+ },
+ {
+  text:"Non ricordi chi sei.\nNon sai da dove vieni.\nIl tuo passato è un vuoto senza confini.",
+  speaker:""
+ },
+ {
+  text:"Dentro di te qualcosa si muove.\nUna forza antica, immensa...\nma qualcosa la tiene prigioniera.",
+  speaker:""
+ },
+ {
+  text:"Luce e ombra si intrecciano.\nPer un istante l'universo sembra trattenere il respiro.",
+  speaker:""
+ },
+ {
+  text:"Una presenza appare davanti a te.\nUna figura senza volto, fatta di luce azzurra e argento.",
+  speaker:"AETHER"
+ },
+ {
+  text:"«Finalmente...\nNon so chi sei.\nMa qualcosa mi dice che il nostro incontro non è casuale.»",
+  speaker:"AETHER"
+ },
+ {
+  text:"Un rumore profondo attraversa il silenzio.\nLa pietra si muove.\nUn antico Golem si risveglia.",
+  speaker:""
+ },
+ {
+  text:"«Ti riconosco...\nNon ricordo il tuo nome.\nMa so che non sei un nemico.»",
+  speaker:"GOLEM"
+ },
+ {
+  text:"Tre presenze si trovano davanti all'ignoto.\nNessuno conosce la verità.\nEppure il viaggio deve cominciare.",
+  speaker:""
+ }
+];
+
+let current=0;
+
+function showScene(){
+ const story=document.getElementById("story");
+ const speaker=document.getElementById("speaker");
+ const button=document.getElementById("next");
+
+ story.style.opacity=0;
+
+ setTimeout(()=>{
+  story.textContent=scenes[current].text;
+  speaker.textContent=scenes[current].speaker;
+  story.style.opacity=1;
+
+  button.textContent=
+   current===scenes.length-1 ? "RISVEGLIATI" : "AVANTI";
+ },700);
 }
 
-function continueGame(){
- document.getElementById("message").textContent=
- "Ricerca dei ricordi...";
+function advance(){
+ if(current===0 && !localStorage.getItem("primordial_started")){
+  localStorage.setItem("primordial_started","yes");
+ }
+
+ if(current<scenes.length-1){
+  current++;
+  showScene();
+ }else{
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("character").classList.remove("hidden");
+  localStorage.setItem("primordial_intro_done","yes");
+  document.getElementById("progress").textContent=
+   "ZAN · AETHER · GOLEM";
+ }
+}
+
+function enterWorld(){
+ localStorage.setItem("primordial_save",JSON.stringify({
+  character:"ZAN",
+  title:"L'Equilibrio Primordiale",
+  companions:["AETHER","GOLEM"],
+  universe:1,
+  location:"Risveglio",
+  power:"Sealed"
+ }));
+
+ document.getElementById("character").innerHTML=`
+  <div id="endTitle">IL VIAGGIO HA INIZIO</div>
+  <div class="card">
+   <h2>UNIVERSO 001</h2>
+   <p>Davanti a voi si apre uno spazio sconosciuto.</p>
+   <p>Da qualche parte, oltre il velo della realtà,
+   qualcosa sembra conoscere ZAN.</p>
+  </div>
+  <button onclick="location.reload()">RITORNA</button>
+ `;
 }
 </script>
 
