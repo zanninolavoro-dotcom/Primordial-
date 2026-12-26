@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#080611">
+<title>PRIMORDIAL</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 50% 45%,#34204f 0%,#130e25 42%,#05040b 100%);
+ color:#f5eaff;
+ font-family:Georgia,serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ overflow:hidden;
+}
+
+.stars{
+ position:fixed;
+ inset:0;
+ background-image:
+ radial-gradient(2px 2px at 20% 30%,white,transparent),
+ radial-gradient(1px 1px at 70% 20%,#c9a6ff,transparent),
+ radial-gradient(2px 2px at 80% 75%,white,transparent),
+ radial-gradient(1px 1px at 35% 85%,#ffdca0,transparent),
+ radial-gradient(1px 1px at 55% 55%,white,transparent);
+ background-size:190px 190px;
+ opacity:.7;
+ animation:stars 35s linear infinite;
+}
+
+@keyframes stars{
+ from{transform:translateY(0)}
+ to{transform:translateY(-190px)}
+}
+
+.container{
+ position:relative;
+ z-index:2;
+ width:100%;
+ padding:25px;
+}
+
+.symbol{
+ width:155px;
+ height:155px;
+ margin:0 auto 25px;
+ border:1px solid #c8a4ff;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 0 25px #9c58d9, inset 0 0 25px #9c58d9;
+ font-size:75px;
+ color:#f4d69a;
+ text-shadow:0 0 20px #e6baff;
+ animation:pulse 4s infinite alternate;
+}
+
+@keyframes pulse{
+ from{box-shadow:0 0 15px #8d55ba,inset 0 0 15px #8d55ba}
+ to{box-shadow:0 0 40px #d2a4ff,inset 0 0 30px #d2a4ff}
+}
+
+h1{
+ font-size:clamp(35px,10vw,52px);
+ letter-spacing:7px;
+ margin:0;
+ color:#f4d69a;
+ text-shadow:0 0 18px #b58aff;
+}
+
+.subtitle{
+ margin-top:12px;
+ font-size:12px;
+ letter-spacing:4px;
+ color:#cbb6e9;
+}
+
+.line{
+ width:65%;
+ height:1px;
+ margin:28px auto;
+ background:linear-gradient(90deg,transparent,#d9b8ff,transparent);
+}
+
+button{
+ display:block;
+ width:100%;
+ max-width:290px;
+ margin:15px auto;
+ padding:17px;
+ border:1px solid #b995dc;
+ border-radius:5px;
+ background:linear-gradient(100deg,#241431,#49305b,#241431);
+ color:#fff1d2;
+ font-family:Georgia,serif;
+ font-size:15px;
+ letter-spacing:3px;
+ cursor:pointer;
+}
+
+button:active{
+ transform:scale(.97);
+ background:#67417f;
+}
+
+button:disabled{
+ opacity:.35;
+}
+
+.footer{
+ margin-top:38px;
+ font-size:10px;
+ letter-spacing:3px;
+ color:#88749f;
+}
+
+#message{
+ margin-top:20px;
+ color:#f1d9a5;
+ font-size:14px;
+ min-height:20px;
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<main class="container">
+
+ <div class="symbol">☯</div>
+
+ <h1>PRIMORDIAL</h1>
+
+ <div class="subtitle">
+ THE CHRONICLES OF EQUILIBRIUM
+ </div>
+
+ <div class="line"></div>
+
+ <button onclick="newGame()">
+ NUOVA PARTITA
+ </button>
+
+ <button id="continueButton" onclick="continueGame()" disabled>
+ CONTINUA
+ </button>
+
+ <div id="message"></div>
+
+ <div class="footer">
+ LIGHT · SHADOW · EQUILIBRIUM
+ </div>
+
+</main>
+
+<script>
+function newGame(){
+ document.getElementById("message").textContent=
+ "Il viaggio di ZAN sta per iniziare...";
+}
+
+function continueGame(){
+ document.getElementById("message").textContent=
+ "Ricerca dei ricordi...";
+}
+</script>
+
+</body>
+</html>
