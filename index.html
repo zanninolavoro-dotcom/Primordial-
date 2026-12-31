@@ -600,9 +600,27 @@ function render(){
  updateEnemy();
 }
 
+ function revealAround(){
+ Object.values(heroes).forEach(h=>{
+  if(h.hp<=0)return;
+
+  for(let y=0;y<9;y++){
+   for(let x=0;x<9;x++){
+    const distance=Math.abs(h.x-x)+Math.abs(h.y-y);
+
+    if(distance<=2){
+     explored[x+","+y]=true;
+    }
+   }
+  }
+ });
+}
+
 function renderBoard(){
  const board=document.getElementById("board");
  board.innerHTML="";
+
+ revealAround();
 
  for(let y=0;y<9;y++){
   for(let x=0;x<9;x++){
@@ -610,28 +628,47 @@ function renderBoard(){
    cell.className="cell";
 
    const key=x+","+y;
+   const visible=!!explored[key];
 
-   if(walls.includes(key)){
-    cell.classList.add("wall");
-   }else if(x===4&&y===0){
-    cell.classList.add("door");
-    cell.textContent="🚪";
+   if(!visible){
+    cell.classList.add("fog");
+   }else{
+    if(walls.includes(key)){
+     cell.classList.add("wall");
+    }
+
+    if(x===4&&y===0){
+     cell.classList.add("door");
+     cell.textContent="🚪";
+    }
+
+    if(secretDoor.discovered&&x===secretDoor.x&&y===secretDoor.y){
+     cell.classList.add(secretDoor.open?"door":"secret");
+     cell.textContent=secretDoor.open?"🚪":"❔";
+    }
+
+    if(secretDoor.open&&x===treasure.x&&y===treasure.y&&!treasure.collected){
+     cell.classList.add("treasure");
+     cell.textContent="💎";
+    }
+
+    if(enemy.hp>0&&enemy.x===x&&enemy.y===y){
+     cell.classList.add("enemy");
+     cell.textContent="👹";
+    }
+
+    let heroAt=Object.values(heroes).find(h=>
+     h.hp>0&&h.x===x&&h.y===y
+    );
+
+    if(heroAt){
+     cell.classList.add("hero");
+     if(heroAt.name===selected)cell.classList.add("selected");
+     cell.textContent=heroAt.icon;
+    }
    }
 
-   if(enemy.hp>0&&enemy.x===x&&enemy.y===y){
-    cell.classList.add("enemy");
-    cell.textContent="👹";
-   }
-
-   let heroAt=Object.values(heroes).find(h=>h.hp>0&&h.x===x&&h.y===y);
-
-   if(heroAt){
-    cell.classList.add("hero");
-    if(heroAt.name===selected)cell.classList.add("selected");
-    cell.textContent=heroAt.icon;
-   }
-
-   if(moving&&canStep(x,y)){
+   if(visible&&moving&&canStep(x,y)){
     cell.classList.add("reachable");
    }
 
@@ -639,7 +676,9 @@ function renderBoard(){
    board.appendChild(cell);
   }
  }
-}
+  }
+ 
+
 
 function renderParty(){
  const party=document.getElementById("party");
