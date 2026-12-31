@@ -537,6 +537,28 @@ let gameOver=false;
 let enemyWeak=false;
 let round=1;
 let completed=[];
+ let enemyWeak=false;
+let round=1;
+let completed=[];
+
+// ESPLORAZIONE PRIMORDIALE 0.2
+let explored={};
+
+let secretDoor={
+ x:7,
+ y:4,
+ discovered:false,
+ open:false
+};
+
+let treasure={
+ x:7,
+ y:5,
+ discovered:false,
+ collected:false
+};
+
+const walls=[
 
 const walls=[
  "0,0","1,0","2,0","6,0","7,0","8,0",
