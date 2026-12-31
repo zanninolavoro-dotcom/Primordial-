@@ -19,14 +19,13 @@ body{
  overflow-x:hidden;
  overflow-y:auto;
 }
-}
 
 #universe{
  position:fixed;
  inset:0;
- background:
- radial-gradient(ellipse at 50% 45%,#302044 0%,#110d20 42%,#030309 100%);
- transition:background 3s;
+ z-index:0;
+ background:radial-gradient(ellipse at 50% 45%,#302044,#110d20 55%,#030309);
+ pointer-events:none;
 }
 
 .stars{
@@ -36,8 +35,7 @@ body{
  radial-gradient(2px 2px at 10% 20%,white,transparent),
  radial-gradient(1px 1px at 30% 60%,#c6a9ff,transparent),
  radial-gradient(2px 2px at 70% 30%,white,transparent),
- radial-gradient(1px 1px at 80% 80%,#eacbff,transparent),
- radial-gradient(2px 2px at 50% 50%,#fff0c8,transparent);
+ radial-gradient(1px 1px at 80% 80%,#eacbff,transparent);
  background-size:190px 190px;
  animation:drift 70s linear infinite;
  opacity:.7;
@@ -50,14 +48,14 @@ body{
 #scene{
  position:relative;
  z-index:2;
-  min-height:100vh;
- min-height:100dvh;;
+ min-height:100vh;
+ min-height:100dvh;
  display:flex;
  flex-direction:column;
  align-items:center;
  justify-content:center;
  text-align:center;
- padding:25px;
+ padding:25px 14px 55px;
 }
 
 .logo{
@@ -104,8 +102,8 @@ body{
  color:#e8dcf8;
  text-shadow:0 0 12px #a27ac8;
  white-space:pre-line;
- opacity:0;
- transition:opacity 1.5s;
+ opacity:1;
+ transition:opacity 1s;
 }
 
 #speaker{
@@ -120,48 +118,43 @@ button{
  background:linear-gradient(100deg,#24152f,#49305b,#24152f);
  border:1px solid #b995dc;
  color:#fff0d0;
- padding:16px 35px;
- min-width:190px;
+ padding:13px 17px;
+ min-height:43px;
  border-radius:4px;
  font-family:Georgia,serif;
- font-size:13px;
- letter-spacing:3px;
- margin-top:25px;
+ font-size:12px;
+ letter-spacing:2px;
  cursor:pointer;
- box-shadow:0 0 15px #70468b;
+ box-shadow:0 0 12px #70468b;
 }
 
 button:active{transform:scale(.96)}
+button:disabled{opacity:.35;cursor:not-allowed}
+
+.hidden{display:none!important}
 
 #progress{
  position:fixed;
- bottom:12px;
+ bottom:5px;
  left:0;
  width:100%;
  text-align:center;
  color:#77668d;
  font-size:10px;
  letter-spacing:3px;
- z-index:3;
+ z-index:5;
+ pointer-events:none;
 }
-
-.hidden{display:none!important}
 
 #character{
  width:100%;
  max-width:450px;
- animation:appear 2s;
-}
-
-@keyframes appear{
- from{opacity:0;transform:translateY(25px)}
- to{opacity:1;transform:translateY(0)}
 }
 
 .card{
  border:1px solid #72558e;
- background:#130e20dd;
- padding:22px;
+ background:#130e20ee;
+ padding:18px;
  margin:12px 0;
  border-radius:8px;
  box-shadow:0 0 20px #593c75;
@@ -171,6 +164,7 @@ button:active{transform:scale(.96)}
  color:#e9c995;
  letter-spacing:3px;
  font-size:20px;
+ margin:4px;
 }
 
 .card p{
@@ -185,67 +179,278 @@ button:active{transform:scale(.96)}
  font-size:25px;
 }
 
+/* DUNGEON */
+
+#game{
+ width:100%;
+ max-width:620px;
+ margin:auto;
+ padding-bottom:35px;
+ text-align:center;
+}
+
+.game-title{
+ color:#e9c995;
+ letter-spacing:4px;
+ font-size:23px;
+ margin:12px 0;
+}
+
+.game-subtitle{
+ color:#bca9d5;
+ font-size:12px;
+ letter-spacing:2px;
+ margin-bottom:15px;
+}
+
+.panel{
+ background:#100b1deF;
+ border:1px solid #72558e;
+ border-radius:8px;
+ padding:12px;
+ margin:10px 0;
+ box-shadow:0 0 15px #402653;
+}
+
+#message{
+ min-height:70px;
+ font-size:14px;
+ line-height:1.6;
+ color:#eee0ff;
+}
+
+#board{
+ display:grid;
+ grid-template-columns:repeat(9,minmax(0,1fr));
+ gap:3px;
+ width:100%;
+ max-width:450px;
+ margin:12px auto;
+ padding:7px;
+ background:#090711;
+ border:2px solid #82629f;
+ border-radius:6px;
+ box-shadow:0 0 25px #714b96;
+}
+
+.cell{
+ aspect-ratio:1;
+ min-width:0;
+ border:1px solid #51415e;
+ background:linear-gradient(135deg,#383044,#211a2d);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:clamp(15px,5vw,25px);
+ position:relative;
+ border-radius:2px;
+}
+
+.cell.wall{
+ background:#100d18;
+ border-color:#30243c;
+}
+
+.cell.door{
+ background:#4a3150;
+ border-color:#d0a6e9;
+}
+
+.cell.selected{
+ outline:2px solid #f5d28e;
+ z-index:1;
+}
+
+.cell.reachable{
+ background:#354a52;
+ border-color:#8ad6e8;
+}
+
+.cell.enemy{
+ background:#55232c;
+ border-color:#d56b76;
+}
+
+.cell.hero{
+ background:#26384d;
+ border-color:#8ac8f5;
+}
+
+.cell.done{
+ opacity:.45;
+}
+
+#party{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:6px;
+}
+
+.hero-card{
+ padding:9px 3px;
+ border:1px solid #665078;
+ border-radius:5px;
+ background:#171022;
+ font-size:11px;
+ cursor:pointer;
+}
+
+.hero-card.active{
+ border:2px solid #e8c58e;
+ background:#352344;
+}
+
+.hero-card strong{
+ display:block;
+ color:#f1d5a5;
+ margin-bottom:4px;
+}
+
+.hero-card span{
+ color:#bba9d0;
+}
+
+#controls{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+ margin-top:10px;
+}
+
+#controls button{
+ width:100%;
+}
+
+#dice{
+ font-size:23px;
+ color:#f4d69a;
+ letter-spacing:4px;
+ min-height:34px;
+ margin:5px;
+}
+
+#enemyInfo{
+ color:#ffb0bd;
+ font-size:13px;
+}
+
+#victory{
+ padding:20px 10px;
+}
+
+#victory h2{
+ color:#f0d39d;
+ letter-spacing:3px;
+}
+
+@media(max-width:380px){
+ #scene{padding-left:8px;padding-right:8px}
+ .cell{font-size:17px}
+ .hero-card{font-size:10px}
+ button{font-size:10px;padding:12px 7px}
+}
 </style>
 </head>
 
 <body>
+
 <div id="universe">
  <div class="stars"></div>
 </div>
 
 <main id="scene">
 
- <div id="intro">
-  <div class="logo">PRIMORDIAL</div>
-  <div class="subtitle">THE CHRONICLES OF EQUILIBRIUM</div>
+<div id="intro">
+ <div class="logo">PRIMORDIAL</div>
+ <div class="subtitle">THE CHRONICLES OF EQUILIBRIUM</div>
 
-  <div id="symbol">☯</div>
+ <div id="symbol">☯</div>
 
-  <div id="story">
-   Prima della luce...
-   prima dell'ombra...
-   prima ancora che il tempo avesse un nome...
-   qualcosa esisteva.
-  </div>
-
-  <div id="speaker"></div>
-
-  <button id="next" onclick="advance()">INIZIA</button>
+ <div id="story">
+ Prima della luce...
+ prima dell'ombra...
+ prima ancora che il tempo avesse un nome...
+ qualcosa esisteva.
  </div>
 
- <section id="character" class="hidden">
-  <div id="endTitle">IL RISVEGLIO</div>
+ <div id="speaker"></div>
+ <button id="next" onclick="advance()">INIZIA</button>
+</div>
 
-  <div class="card">
-   <h2>ZAN</h2>
-   <p>L'Equilibrio Primordiale</p>
-   <p>Origine: SCONOSCIUTA</p>
-   <p>Essenza: LUCE E OMBRA</p>
-   <p>Potere: SIGILLATO</p>
+<section id="character" class="hidden">
+ <div id="endTitle">IL RISVEGLIO</div>
+
+ <div class="card">
+  <h2>ZAN</h2>
+  <p>L'Equilibrio Primordiale</p>
+  <p>Origine: SCONOSCIUTA</p>
+  <p>Essenza: LUCE E OMBRA</p>
+  <p>Potere: SIGILLATO</p>
+ </div>
+
+ <div class="card">
+  <h2>AETHER</h2>
+  <p>Una figura umanoide si manifesta.
+  Il suo corpo è formato da particelle azzurro-argento.</p>
+  <p><i>«Non so chi tu sia... ma sento che ti stavo aspettando.»</i></p>
+ </div>
+
+ <div class="card">
+  <h2>IL GOLEM</h2>
+  <p>La terra vibra. Una creatura di pietra emerge dall'oscurità.</p>
+  <p><i>«Ti riconosco... anche se non ricordo da dove.»</i></p>
+ </div>
+
+ <p style="color:#d8b8ff">
+ Tre esseri. Un legame ancora da comprendere.
+ </p>
+
+ <button onclick="enterWorld()">ENTRA NELL'IGNOTO</button>
+</section>
+
+<section id="game" class="hidden">
+
+ <div class="game-title">LA PROVA DEI TRE</div>
+ <div class="game-subtitle">UNIVERSO 001 · DUNGEON 01</div>
+
+ <div class="panel">
+  <div id="message">
+   Un antico silenzio avvolge la stanza...
   </div>
+  <div id="dice">⚄</div>
+ </div>
 
-  <div class="card">
-   <h2>AETHER</h2>
-   <p>Una figura umanoide si manifesta.
-   Il suo corpo è formato da particelle azzurro-argento.
-   Non ha volto, eppure sembra osservarti.</p>
-   <p><i>«Non so chi tu sia... ma sento che ti stavo aspettando.»</i></p>
+ <div id="board"></div>
+
+ <div class="panel">
+  <div style="color:#e8c995;letter-spacing:2px;margin-bottom:9px">
+   COMPAGNIA
   </div>
+  <div id="party"></div>
+ </div>
 
-  <div class="card">
-   <h2>IL GOLEM</h2>
-   <p>La terra vibra.
-   Una creatura di pietra emerge dall'oscurità.
-   Il suo antico nucleo si illumina.</p>
-   <p><i>«Ti riconosco... anche se non ricordo da dove.»</i></p>
+ <div class="panel">
+  <div id="enemyInfo">GUARDIANO · 12 / 12 HP</div>
+  <div id="controls">
+   <button onclick="rollMove()">🎲 MOVIMENTO</button>
+   <button onclick="finishMove()">CONCLUDI MOVIMENTO</button>
+   <button onclick="basicAttack()">⚔ ATTACCA</button>
+   <button onclick="specialAbility()">✧ ABILITÀ</button>
+   <button onclick="endHeroTurn()">FINE AZIONE</button>
+   <button onclick="showHelp()">ISTRUZIONI</button>
   </div>
+ </div>
 
-  <p style="color:#d8b8ff">
-   Tre esseri. Un legame ancora da comprendere.
+ <div id="victory" class="panel hidden">
+  <h2>PROVA SUPERATA</h2>
+  <p>Il guardiano cade in ginocchio.</p>
+  <p style="color:#e4c4ff">
+   «Vi stavamo aspettando...»
   </p>
+  <button onclick="finishPrologue()">ATTRAVERSA LA PORTA</button>
+ </div>
 
-  <button onclick="enterWorld()">ENTRA NELL'IGNOTO</button>
- </section>
+</section>
 
 </main>
 
@@ -253,100 +458,476 @@ button:active{transform:scale(.96)}
 
 <script>
 const scenes=[
- {
-  text:"Prima della luce...\nprima dell'ombra...\nprima ancora che il tempo avesse un nome...\nqualcosa esisteva.",
-  speaker:""
- },
- {
-  text:"Non ricordi chi sei.\nNon sai da dove vieni.\nIl tuo passato è un vuoto senza confini.",
-  speaker:""
- },
- {
-  text:"Dentro di te qualcosa si muove.\nUna forza antica, immensa...\nma qualcosa la tiene prigioniera.",
-  speaker:""
- },
- {
-  text:"Luce e ombra si intrecciano.\nPer un istante l'universo sembra trattenere il respiro.",
-  speaker:""
- },
- {
-  text:"Una presenza appare davanti a te.\nUna figura senza volto, fatta di luce azzurra e argento.",
-  speaker:"AETHER"
- },
- {
-  text:"«Finalmente...\nNon so chi sei.\nMa qualcosa mi dice che il nostro incontro non è casuale.»",
-  speaker:"AETHER"
- },
- {
-  text:"Un rumore profondo attraversa il silenzio.\nLa pietra si muove.\nUn antico Golem si risveglia.",
-  speaker:""
- },
- {
-  text:"«Ti riconosco...\nNon ricordo il tuo nome.\nMa so che non sei un nemico.»",
-  speaker:"GOLEM"
- },
- {
-  text:"Tre presenze si trovano davanti all'ignoto.\nNessuno conosce la verità.\nEppure il viaggio deve cominciare.",
-  speaker:""
- }
+ {text:"Prima della luce...\nprima dell'ombra...\nprima ancora che il tempo avesse un nome...\nqualcosa esisteva.",speaker:""},
+ {text:"Non ricordi chi sei.\nNon sai da dove vieni.\nIl tuo passato è un vuoto senza confini.",speaker:""},
+ {text:"Dentro di te qualcosa si muove.\nUna forza antica, immensa...\nma qualcosa la tiene prigioniera.",speaker:""},
+ {text:"Luce e ombra si intrecciano.\nPer un istante l'universo sembra trattenere il respiro.",speaker:""},
+ {text:"Una presenza appare davanti a te.\nUna figura senza volto, fatta di luce azzurra e argento.",speaker:"AETHER"},
+ {text:"«Finalmente...\nNon so chi sei.\nMa qualcosa mi dice che il nostro incontro non è casuale.»",speaker:"AETHER"},
+ {text:"Un rumore profondo attraversa il silenzio.\nLa pietra si muove.\nUn antico Golem si risveglia.",speaker:""},
+ {text:"«Ti riconosco...\nNon ricordo il tuo nome.\nMa so che non sei un nemico.»",speaker:"GOLEM"},
+ {text:"Tre presenze si trovano davanti all'ignoto.\nNessuno conosce la verità.\nEppure il viaggio deve cominciare.",speaker:""}
 ];
 
 let current=0;
 
 function showScene(){
  const story=document.getElementById("story");
- const speaker=document.getElementById("speaker");
- const button=document.getElementById("next");
-
  story.style.opacity=0;
-
  setTimeout(()=>{
   story.textContent=scenes[current].text;
-  speaker.textContent=scenes[current].speaker;
+  document.getElementById("speaker").textContent=scenes[current].speaker;
   story.style.opacity=1;
-
-  button.textContent=
-   current===scenes.length-1 ? "RISVEGLIATI" : "AVANTI";
- },700);
+  document.getElementById("next").textContent=
+   current===scenes.length-1?"RISVEGLIATI":"AVANTI";
+ },500);
 }
 
 function advance(){
- if(current===0 && !localStorage.getItem("primordial_started")){
-  localStorage.setItem("primordial_started","yes");
- }
-
  if(current<scenes.length-1){
   current++;
   showScene();
  }else{
   document.getElementById("intro").classList.add("hidden");
   document.getElementById("character").classList.remove("hidden");
-  localStorage.setItem("primordial_intro_done","yes");
-  document.getElementById("progress").textContent=
-   "ZAN · AETHER · GOLEM";
+  document.getElementById("progress").textContent="ZAN · AETHER · GOLEM";
  }
 }
 
+/* GAME DATA */
+
+const heroes={
+ ZAN:{
+  name:"ZAN",icon:"☯",hp:10,maxHp:10,
+  attack:2,defense:2,x:3,y:7,
+  ability:"IMPULSO PRIMORDIALE",
+  used:false,shield:0
+ },
+ AETHER:{
+  name:"AETHER",icon:"✧",hp:8,maxHp:8,
+  attack:1,defense:3,x:4,y:7,
+  ability:"BARRIERA",
+  used:false,shield:0
+ },
+ GOLEM:{
+  name:"GOLEM",icon:"◆",hp:14,maxHp:14,
+  attack:3,defense:3,x:5,y:7,
+  ability:"IMPATTO DI PIETRA",
+  used:false,shield:0
+ }
+};
+
+let enemy={x:4,y:2,hp:12,maxHp:12};
+let selected="ZAN";
+let movement=0;
+let moving=false;
+let moved=false;
+let gameOver=false;
+let enemyWeak=false;
+let round=1;
+let completed=[];
+
+const walls=[
+ "0,0","1,0","2,0","6,0","7,0","8,0",
+ "0,1","8,1","0,2","8,2",
+ "0,3","2,3","6,3","8,3",
+ "0,4","8,4","0,5","8,5",
+ "0,6","8,6","0,7","8,7",
+ "0,8","1,8","2,8","6,8","7,8","8,8",
+ "2,1","6,1","2,2","6,2"
+];
+
+function say(message){
+ document.getElementById("message").textContent=message;
+}
+
+function roll(){
+ return Math.floor(Math.random()*6)+1;
+}
+
 function enterWorld(){
+ document.getElementById("character").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+
  localStorage.setItem("primordial_save",JSON.stringify({
   character:"ZAN",
-  title:"L'Equilibrio Primordiale",
   companions:["AETHER","GOLEM"],
   universe:1,
-  location:"Risveglio",
+  location:"Prova dei Tre",
   power:"Sealed"
  }));
 
- document.getElementById("character").innerHTML=`
-  <div id="endTitle">IL VIAGGIO HA INIZIO</div>
+ render();
+ say("AETHER: «Attenzione... qualcosa si sta risvegliando davanti a noi.»");
+}
+
+function render(){
+ renderBoard();
+ renderParty();
+ updateEnemy();
+}
+
+function renderBoard(){
+ const board=document.getElementById("board");
+ board.innerHTML="";
+
+ for(let y=0;y<9;y++){
+  for(let x=0;x<9;x++){
+   const cell=document.createElement("div");
+   cell.className="cell";
+
+   const key=x+","+y;
+
+   if(walls.includes(key)){
+    cell.classList.add("wall");
+   }else if(x===4&&y===0){
+    cell.classList.add("door");
+    cell.textContent="🚪";
+   }
+
+   if(enemy.hp>0&&enemy.x===x&&enemy.y===y){
+    cell.classList.add("enemy");
+    cell.textContent="👹";
+   }
+
+   let heroAt=Object.values(heroes).find(h=>h.hp>0&&h.x===x&&h.y===y);
+
+   if(heroAt){
+    cell.classList.add("hero");
+    if(heroAt.name===selected)cell.classList.add("selected");
+    cell.textContent=heroAt.icon;
+   }
+
+   if(moving&&canStep(x,y)){
+    cell.classList.add("reachable");
+   }
+
+   cell.onclick=()=>cellClick(x,y);
+   board.appendChild(cell);
+  }
+ }
+}
+
+function renderParty(){
+ const party=document.getElementById("party");
+ party.innerHTML="";
+
+ Object.values(heroes).forEach(h=>{
+  const card=document.createElement("div");
+  card.className="hero-card";
+  if(h.name===selected)card.classList.add("active");
+  if(completed.includes(h.name))card.classList.add("done");
+
+  card.innerHTML="<strong>"+h.icon+" "+h.name+"</strong>"+
+   "<span>HP "+h.hp+"/"+h.maxHp+"</span>";
+
+  card.onclick=()=>selectHero(h.name);
+  party.appendChild(card);
+ });
+}
+
+function updateEnemy(){
+ document.getElementById("enemyInfo").textContent=
+  enemy.hp>0?
+  "GUARDIANO · "+enemy.hp+" / "+enemy.maxHp+" HP":
+  "GUARDIANO SCONFITTO";
+}
+
+function selectHero(name){
+ if(gameOver||completed.includes(name))return;
+ selected=name;
+ movement=0;
+ moving=false;
+ moved=false;
+ say(name+" è pronto. Tira il dado per muoverti.");
+ render();
+}
+
+function blocked(x,y){
+ if(x<0||x>8||y<0||y>8)return true;
+ if(walls.includes(x+","+y))return true;
+ if(enemy.hp>0&&enemy.x===x&&enemy.y===y)return true;
+
+ return Object.values(heroes).some(h=>
+  h.hp>0&&h.name!==selected&&h.x===x&&h.y===y
+ );
+}
+
+function canStep(x,y){
+ const h=heroes[selected];
+ return moving&&movement>0&&
+ Math.abs(h.x-x)+Math.abs(h.y-y)===1&&
+ !blocked(x,y);
+}
+
+function rollMove(){
+ if(gameOver||completed.includes(selected)||moving)return;
+
+ movement=roll();
+ moved=false;
+ moving=true;
+
+ document.getElementById("dice").textContent="🎲 "+movement;
+ say(selected+": hai ottenuto "+movement+". Tocca le caselle illuminate per muoverti.");
+ render();
+}
+
+function cellClick(x,y){
+ if(!moving)return;
+
+ if(!canStep(x,y)){
+  say("Non puoi raggiungere quella casella.");
+  return;
+ }
+
+ const h=heroes[selected];
+ h.x=x;
+ h.y=y;
+ movement--;
+ moved=true;
+
+ document.getElementById("dice").textContent="PASSI RIMASTI: "+movement;
+
+ if(movement===0){
+  moving=false;
+  say("Movimento completato. Ora puoi attaccare o usare un'abilità.");
+ }
+
+ render();
+}
+
+function finishMove(){
+ if(!moving)return;
+ moving=false;
+ movement=0;
+ say(selected+": movimento concluso. Puoi agire.");
+ render();
+}
+
+function adjacent(h){
+ return Math.abs(h.x-enemy.x)+Math.abs(h.y-enemy.y)===1;
+}
+
+function basicAttack(){
+ if(gameOver||completed.includes(selected)||moving)return;
+ const h=heroes[selected];
+
+ if(enemy.hp<=0)return;
+
+ if(!adjacent(h)){
+  say("Il guardiano è troppo lontano. Avvicinati prima di attaccare.");
+  return;
+ }
+
+ let attackRoll=roll();
+ let total=attackRoll+h.attack+(enemyWeak?2:0);
+ let damage=total>=5?2:1;
+
+ enemy.hp=Math.max(0,enemy.hp-damage);
+ enemyWeak=false;
+
+ document.getElementById("dice").textContent=
+  "⚔ "+attackRoll+" + "+h.attack+" = "+total;
+
+ say(h.name+" colpisce! Il guardiano perde "+damage+" HP.");
+
+ afterAction();
+}
+
+function specialAbility(){
+ if(gameOver||completed.includes(selected)||moving)return;
+ const h=heroes[selected];
+
+ if(h.used){
+  say("Hai già utilizzato questa abilità in questo scontro.");
+  return;
+ }
+
+ if(h.name==="ZAN"){
+  if(enemy.hp<=0)return;
+
+  let distance=Math.abs(h.x-enemy.x)+Math.abs(h.y-enemy.y);
+
+  if(distance>2){
+   say("Il guardiano è fuori dalla portata dell'Impulso.");
+   return;
+  }
+
+  let power=roll()+2;
+  let damage=power>=6?4:3;
+  enemy.hp=Math.max(0,enemy.hp-damage);
+  h.used=true;
+
+  document.getElementById("dice").textContent="✧ "+power;
+  say("ZAN libera una scintilla del potere primordiale! "+damage+" danni!");
+ }
+
+ if(h.name==="AETHER"){
+  h.shield=3;
+  h.used=true;
+  document.getElementById("dice").textContent="✧ SCUDO";
+  say("AETHER: «Barriera attivata. Proteggerò il gruppo!»");
+ }
+
+ if(h.name==="GOLEM"){
+  if(enemy.hp<=0)return;
+
+  if(!adjacent(h)){
+   say("Il Golem deve essere vicino al guardiano.");
+   return;
+  }
+
+  let power=roll()+3;
+  let damage=power>=6?4:3;
+  enemy.hp=Math.max(0,enemy.hp-damage);
+  h.used=true;
+
+  document.getElementById("dice").textContent="◆ "+power;
+  say("Il Golem scatena IMPATTO DI PIETRA! "+damage+" danni!");
+ }
+
+ afterAction();
+}
+
+function afterAction(){
+ updateEnemy();
+ render();
+
+ if(enemy.hp<=0){
+  win();
+  return;
+ }
+
+ say(document.getElementById("message").textContent+
+  " Ora puoi terminare l'azione.");
+}
+
+function endHeroTurn(){
+ if(gameOver||completed.includes(selected))return;
+
+ if(moving){
+  finishMove();
+ }
+
+ completed.push(selected);
+
+ const next=Object.keys(heroes).find(n=>
+  heroes[n].hp>0&&!completed.includes(n)
+ );
+
+ if(next){
+  selectHero(next);
+  say("Tocca a "+next+". Preparati!");
+ }else{
+  enemyTurn();
+ }
+ render();
+}
+
+function enemyTurn(){
+ if(gameOver)return;
+
+ say("Il guardiano contrattacca!");
+
+ Object.values(heroes).forEach(h=>{
+  if(h.hp<=0||enemy.hp<=0)return;
+
+  if(Math.abs(h.x-enemy.x)+Math.abs(h.y-enemy.y)<=1){
+   const attack=roll()+2;
+   const defense=roll()+h.defense+h.shield;
+
+   h.shield=0;
+
+   document.getElementById("dice").textContent=
+    "ATT "+attack+" / DIF "+defense;
+
+   if(attack>defense){
+    h.hp=Math.max(0,h.hp-2);
+    say("Il guardiano colpisce "+h.name+"! Perde 2 HP.");
+   }else{
+    say(h.name+" riesce a parare l'attacco!");
+   }
+  }else{
+   const dx=Math.sign(h.x-enemy.x);
+   const dy=Math.sign(h.y-enemy.y);
+
+   if(Math.abs(h.x-enemy.x)>=Math.abs(h.y-enemy.y)){
+    if(!blocked(enemy.x+dx,enemy.y))enemy.x+=dx;
+    else if(!blocked(enemy.x,enemy.y+dy))enemy.y+=dy;
+   }else{
+    if(!blocked(enemy.x,enemy.y+dy))enemy.y+=dy;
+    else if(!blocked(enemy.x+dx,enemy.y))enemy.x+=dx;
+   }
+  }
+ });
+
+ render();
+
+ if(Object.values(heroes).every(h=>h.hp<=0)){
+  lose();
+  return;
+ }
+
+ completed=[];
+ Object.values(heroes).forEach(h=>h.used=false);
+ round++;
+
+ selected="ZAN";
+ movement=0;
+ moving=false;
+ moved=false;
+
+ say("ROUND "+round+" · Il gruppo riprende l'iniziativa.");
+ render();
+}
+
+function showHelp(){
+ say("Tira il dado movimento, tocca le caselle illuminate, poi attacca o usa l'abilità. Ogni eroe agisce una volta per round. Le abilità speciali si possono usare una volta nello scontro.");
+}
+
+function win(){
+ gameOver=true;
+ moving=false;
+ document.getElementById("victory").classList.remove("hidden");
+ document.getElementById("controls").classList.add("hidden");
+ say("Il guardiano è sconfitto. Una voce antica attraversa la stanza...");
+ document.getElementById("progress").textContent="PROLOGO · PROVA SUPERATA";
+}
+
+function lose(){
+ gameOver=true;
+ say("La compagnia è stata sconfitta. La prova non è ancora terminata.");
+ document.getElementById("message").innerHTML=
+  "La compagnia è stata sconfitta.<br>La prova non è ancora terminata.";
+ document.getElementById("controls").innerHTML=
+  '<button onclick="location.reload()">RICOMINCIA IL PROLOGO</button>';
+}
+
+function finishPrologue(){
+ localStorage.setItem("primordial_prologue_complete","yes");
+
+ localStorage.setItem("primordial_save",JSON.stringify({
+  character:"ZAN",
+  companions:["AETHER","GOLEM"],
+  universe:1,
+  location:"Dopo la prova",
+  prologue:"complete",
+  power:"Sealed",
+  heroes:heroes
+ }));
+
+ document.getElementById("game").innerHTML=`
+  <div class="game-title">LA PORTA SI APRE</div>
   <div class="card">
-   <h2>UNIVERSO 001</h2>
-   <p>Davanti a voi si apre uno spazio sconosciuto.</p>
-   <p>Da qualche parte, oltre il velo della realtà,
-   qualcosa sembra conoscere ZAN.</p>
+   <h2>VI STAVAMO ASPETTANDO</h2>
+   <p>Una voce sconosciuta vi ha chiamati.</p>
+   <p>AETHER: «ZAN... credo che questa sia soltanto l'inizio.»</p>
+   <p>Il viaggio nell'Equilibrio Primordiale ha inizio.</p>
   </div>
-  <button onclick="location.reload()">RITORNA</button>
+  <button onclick="location.reload()">RITORNA AL PRINCIPIO</button>
  `;
+
+ document.getElementById("progress").textContent="PRIMORDIAL · VIAGGIO INIZIATO";
 }
 </script>
 
