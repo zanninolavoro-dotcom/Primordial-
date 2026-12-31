@@ -7,6 +7,127 @@
 <meta name="theme-color" content="#05040c">
 <title>PRIMORDIAL - The Awakening</title>
 
+ 
+/* PRIMORDIAL 0.3 - DARK ANCIENT THEME */
+
+body{
+ background:#05090d;
+ color:#e8e4d8;
+}
+
+#universe{
+ background:
+ radial-gradient(ellipse at 50% 40%,#163348 0%,#091722 48%,#020507 100%);
+}
+
+.stars{
+ background-image:
+ radial-gradient(2px 2px at 10% 20%,#b5eaff,transparent),
+ radial-gradient(1px 1px at 30% 60%,#55cfff,transparent),
+ radial-gradient(2px 2px at 70% 30%,#d7eaff,transparent),
+ radial-gradient(1px 1px at 80% 80%,#70caff,transparent);
+ opacity:.35;
+}
+
+.logo,.game-title,#endTitle,
+.card h2,.game-subtitle{
+ color:#d9b879;
+ text-shadow:0 0 15px #23617b;
+}
+
+.subtitle,#speaker{
+ color:#75c8e5;
+}
+
+#symbol{
+ border-color:#55c9ec;
+ color:#d9b879;
+ box-shadow:0 0 35px #087ca5,inset 0 0 25px #14516c;
+}
+
+@keyframes pulse{
+ to{
+  box-shadow:0 0 65px #168bb5,inset 0 0 40px #17617b;
+  transform:scale(1.04);
+ }
+}
+
+button{
+ background:linear-gradient(100deg,#101d27,#234454,#101d27);
+ border-color:#c49b58;
+ color:#f3dfb5;
+ box-shadow:0 0 12px #17617b;
+}
+
+#story,.card p,#message{
+ color:#e0e5e5;
+ text-shadow:0 0 10px #16445a;
+}
+
+.card,.panel{
+ background:#0b141bee;
+ border-color:#426477;
+ box-shadow:0 0 18px #123b50;
+}
+
+#board{
+ background:#05090d;
+ border-color:#bd985e;
+ box-shadow:0 0 25px #14536c;
+}
+
+.cell{
+ background:linear-gradient(135deg,#263a43,#111c23);
+ border-color:#42545b;
+}
+
+.cell.wall{
+ background:#11191e;
+ border-color:#27353a;
+}
+
+.cell.door,.cell.secret{
+ background:#174052;
+ border-color:#63c9e8;
+}
+
+.cell.hero{
+ background:#173c50;
+ border-color:#83d9f5;
+}
+
+.cell.reachable{
+ background:#235568;
+ border-color:#91e4f5;
+}
+
+.cell.fog{
+ background:#020609;
+ border-color:#10191e;
+}
+
+.hero-card{
+ background:#101c23;
+ border-color:#456477;
+}
+
+.hero-card.active{
+ background:#1b3946;
+ border-color:#d9b879;
+}
+
+.hero-card strong{
+ color:#e5c68e;
+}
+
+#progress{
+ color:#6694a5;
+}
+
+#dice{
+ color:#e5c68e;
+}
+ 
 <style>
 *{box-sizing:border-box}
 
